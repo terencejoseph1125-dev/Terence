@@ -1,0 +1,438 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medium Mode - Guess the Genshin Character</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('file:///C:/Users/Melissa/OneDrive/Desktop/ProjectHtml/genshin-impact-background-59vyjqiowt84uhc3.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    nav ul li a:hover {
+      color: #f1c40f;
+    }
+
+    .game-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2c3e50;
+      padding-bottom: 40px;
+    }
+    .score-board {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .level-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      margin: 15px;
+      border-radius: 12px;
+      width: 450px;
+      text-align: center;
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+      display: none; 
+      position: relative; /* so hint button stays inside */
+    }
+    .level-box.active {
+      display: block;
+    }
+    .image-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .image-row img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .level-box input {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+      border: 2px solid #3498db;
+      border-radius: 6px;
+      outline: none;
+    }
+    .level-box button {
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .level-box button:hover {
+      background: #2980b9;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Modal Styles (About + Hints share style) */
+    .modal {
+      display: none; 
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+      border: 3px solid #3498db;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 25px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: red;
+    }
+
+    /* Hint button */
+    .hint-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      font-size: 100%;
+      background: #f1c40f;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .hint-btn:hover {
+      background: #d4ac0d;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Medium Mode - Guess the Genshin Character</h1>
+    <ul>
+      <li><a href="levels.html">Back</a></li>
+      <li><a id="aboutBtn">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="game-container">
+    <!-- Scoreboard -->
+    <div class="score-board" id="scoreBoard">Score: 0</div>
+
+    <!-- Level 1 -->
+    <div class="level-box active" id="level1">
+      <button class="hint-btn" onclick="openHint(1)">?</button>
+      <h3>Level 1</h3>
+      <div class="image-row">
+        <img src="Sumeru.webp" alt="Nation">
+        <img src="Claymore.png" alt="Weapon">
+        <img src="electro.jpeg" alt="Vision">
+      </div>
+      <input type="text" id="answer1" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(1, 'Dori')">Submit</button>
+      <p id="feedback1" class="feedback"></p>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="level-box" id="level2">
+      <button class="hint-btn" onclick="openHint(2)">?</button>
+      <h3>Level 2</h3>
+      <div class="image-row">
+        <img src="Fontaine.webp" alt="Nation">
+        <img src="Catalyst.png" alt="Weapon">
+        <img src="Cryo.avif" alt="Vision">
+      </div>
+      <input type="text" id="answer2" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(2, 'Charlotte')">Submit</button>
+      <p id="feedback2" class="feedback"></p>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="level-box" id="level3">
+      <button class="hint-btn" onclick="openHint(3)">?</button>
+      <h3>Level 3</h3>
+      <div class="image-row">
+        <img src="liyue.webp" alt="Nation">
+        <img src="Polearm.webp" alt="Weapon">
+        <img src="Geo-Vision.png" alt="Vision">
+      </div>
+      <input type="text" id="answer3" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(3, 'Zhongli')">Submit</button>
+      <p id="feedback3" class="feedback"></p>
+    </div> 
+        <!-- Level 4 -->
+    <div class="level-box" id="level4">
+      <button class="hint-btn" onclick="openHint(4)">?</button>
+      <h3>Level 4</h3>
+      <div class="image-row">
+        <img src="Sumeru.webp" alt="Nation">
+        <img src="Bow.webp" alt="Weapon">
+        <img src="Dendro.jpeg" alt="Vision">
+      </div>
+      <input type="text" id="answer4" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(4, 'Collei')">Submit</button>
+      <p id="feedback4" class="feedback"></p>
+    </div>
+
+    <!-- Level 5 -->
+    <div class="level-box" id="level5">
+      <button class="hint-btn" onclick="openHint(5)">?</button>
+      <h3>Level 5</h3>
+      <div class="image-row">
+        <img src="liyue.webp" alt="Nation">
+        <img src="Polearm.webp" alt="Weapon">
+        <img src="Geo-Vision.png" alt="Vision">
+      </div>
+      <input type="text" id="answer5" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(5, 'Yunjin')">Submit</button>
+      <p id="feedback5" class="feedback"></p>
+    </div>
+
+    <!-- Level 6 -->
+    <div class="level-box" id="level6">
+      <button class="hint-btn" onclick="openHint(6)">?</button>
+      <h3>Level 6</h3>
+      <div class="image-row">
+        <img src="mond.webp" alt="Nation">
+        <img src="Catalyst.png" alt="Weapon">
+        <img src="hydro.webp" alt="Vision">
+      </div>
+      <input type="text" id="answer6" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(6, 'Mona')">Submit</button>
+      <p id="feedback6" class="feedback"></p>
+    </div> 
+        <!-- Level 7 -->
+    <div class="level-box" id="level7">
+      <button class="hint-btn" onclick="openHint(7)">?</button>
+      <h3>Level 7</h3>
+      <div class="image-row">
+        <img src="liyue.webp" alt="Nation">
+        <img src="Polearm.webp" alt="Weapon">
+        <img src="pyro.png" alt="Vision">
+      </div>
+      <input type="text" id="answer7" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(7, 'Xiangling')">Submit</button>
+      <p id="feedback7" class="feedback"></p>
+    </div>
+
+    <!-- Level 8 -->
+    <div class="level-box" id="level8">
+      <button class="hint-btn" onclick="openHint(8)">?</button>
+      <h3>Level 8</h3>
+      <div class="image-row">
+        <img src="natlan-emblem.avif" alt="Nation">
+        <img src="Bow.webp" alt="Weapon">
+        <img src="Anemo.webp" alt="Vision">
+      </div>
+      <input type="text" id="answer8" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(8, 'Chasca')">Submit</button>
+      <p id="feedback8" class="feedback"></p>
+    </div>
+
+    <!-- Level 9 -->
+    <div class="level-box" id="level9">
+      <button class="hint-btn" onclick="openHint(9)">?</button>
+      <h3>Level 9</h3>
+      <div class="image-row">
+        <img src="mond.webp" alt="Nation">
+        <img src="Polearm.webp" alt="Weapon">
+        <img src="Cryo.avif" alt="Vision">
+      </div>
+      <input type="text" id="answer9" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(9, 'Mika')">Submit</button>
+      <p id="feedback9" class="feedback"></p>
+    </div> 
+    <!-- Level 10 -->
+    <div class="level-box" id="level10">
+      <button class="hint-btn" onclick="openHint(10)">?</button>
+      <h3>Level 10</h3>
+      <div class="image-row">
+        <img src="liyue.webp" alt="Nation">
+        <img src="Claymore.png" alt="Weapon">
+        <img src="pyro.png" alt="Vision">
+      </div>
+      <input type="text" id="answer10" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(10, 'Xinyan')">Submit</button>
+      <p id="feedback10" class="feedback"></p>
+    </div> 
+
+
+
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>About This Game</h2>
+        <p>In this level "Medium" mode, you going to guess the character based on their Vision, their weapon, and the region where their from. If it gets too hard, there's a hint button to help! </p>
+      </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hintModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeHint">&times;</span>
+        <h2>Hint</h2>
+        <p id="hintText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let firstTry = {}; // tracks wrong attempts
+
+    function updateScore(points) {// score board
+      score += points;
+      document.getElementById("scoreBoard").textContent = "Score: " + score;
+    }
+
+    function checkAnswer(level, correctAnswer) {// compare the user input with the correct answer
+      let userAnswer = document.getElementById("answer" + level).value.trim();
+      let feedback = document.getElementById("feedback" + level);
+
+      if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+        feedback.style.color = "green";
+
+        if (!firstTry[level]) {
+          feedback.textContent = "✅ Correct! +10 points";
+          updateScore(10);
+        } else {
+          feedback.textContent = "✅ Correct! (No points, not first try)";
+        }
+
+        setTimeout(() => {//switching level
+          document.getElementById("level" + level).classList.remove("active");
+          let nextLevel = document.getElementById("level" + (level + 1));
+          if (nextLevel) {
+            nextLevel.classList.add("active");
+          } else {
+            alert("🎉 Congratulations! You completed Medium Mode!\n🏆 Final Score: " + score);
+            window.location.href = "levels.html";
+          }
+        }, 1000);
+
+      } else {
+        feedback.style.color = "red";
+        feedback.textContent = "❌ Wrong! Try again.";
+        firstTry[level] = true;
+      }
+    }
+
+    // Hints
+    const hints = {
+      1: "A merchant from sumeru",
+      2: "A journalist from The Steambird",
+      3: "One of the adepti, a consultant of the Wansheng Funeral Parlor",
+      4: "An Eleazar-afflicted victim of Fatui human Experementaion",
+      5: "The director of the Yun-Han Opera Troupe",
+      6: "An astrologist and also Barbeloth's student",
+      7: "Is a chef and have a pet who is a God",
+      8: "Vet from the flower feather clan",
+      9: "The front-line surveyor of the Knights of favonious ",
+      10:"Famous for her Rock n roll music"
+    };
+
+    const hintModal = document.getElementById("hintModal");
+    const hintText = document.getElementById("hintText");
+    const closeHint = document.getElementById("closeHint");
+
+    function openHint(level) {//display the correct hint
+      hintText.textContent = hints[level];
+      hintModal.style.display = "flex";
+    }
+
+    closeHint.onclick = () => {
+      hintModal.style.display = "none";
+    };
+
+    // About modal
+    const aboutBtn = document.getElementById("aboutBtn");
+    const aboutModal = document.getElementById("aboutModal");
+    const closeModal = document.getElementById("closeModal");
+
+    aboutBtn.onclick = () => {
+      aboutModal.style.display = "flex";
+    };
+
+    closeModal.onclick = () => {
+      aboutModal.style.display = "none";
+    };
+
+    // Close any modal if clicked outside
+    window.onclick = (event) => {
+      if (event.target === aboutModal) {
+        aboutModal.style.display = "none";
+      }
+      if (event.target === hintModal) {
+        hintModal.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

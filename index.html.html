@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Genshin Character - Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('file:///C:/Users/Melissa/OneDrive/Desktop/ProjectHtml/genshin-background-skoarpb6sxm2pa9f.jpg') no-repeat center center/cover;
+      height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+
+    nav h1 { 
+      margin: 0; 
+      font-size: 200%; 
+      letter-spacing: 1px; 
+      font-weight: bold;
+    }
+
+    nav ul { 
+      list-style: none; 
+      margin: 0; 
+      padding: 0; 
+      display: flex; 
+      align-items: center;
+    }
+
+    nav ul li { 
+      margin: 0 15px; 
+    }
+
+    nav ul li a { 
+      text-decoration: none; 
+      color: white; 
+      font-weight: bold; 
+      font-size: 200%;
+      transition: color 0.3s; 
+      cursor: pointer; 
+    }
+
+    nav ul li a:hover { 
+      color: #f1c40f; 
+    }
+
+    /* Floating Login */
+    .login-btn {
+
+      position: sticky;
+      top: 63%;
+      left: 23%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #5cec80, #29b959);
+      padding: 25px 80px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      color: rgb(255, 255, 255);
+      font-size: 30px;
+      font-weight: bold;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #2980b9, #1f6391);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    /* Modal (used for Login, Signup, About) */
+    .modal { 
+      display: none; 
+      position: fixed; 
+      z-index: 10; 
+      left: 0; 
+      top: 0; 
+      width: 100%; 
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); 
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+      border: 3px solid #34db66;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: rgb(70, 49, 49);
+    }
+    .close:hover{
+      color: red;
+    }
+
+    .modal-content h2 { 
+      margin-bottom: 20px; 
+      color: #31bd54; 
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .modal-content button {
+      width: 100%;
+      padding: 10px;
+      background-color: #34b945;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .modal-content button:hover { 
+      background-color: #2980b9; 
+    }
+
+    .note { 
+      font-size: 12px; 
+      color: #555; 
+      margin-top: 10px; 
+    }
+
+    .note a { 
+      text-decoration: none; 
+      color: #34db4a; 
+      cursor: pointer; 
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Guess the Genshin Character</h1>
+    <ul>
+      <li><a id="homeBtn"></a></li>
+      <li><a id="aboutBtn">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Floating Login Button -->
+  <a id="loginBtnNav" class="login-btn">LOGIN</a>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeLogin">&times;</span>
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button id="loginBtn">Login</button>
+      <div class="note">Don't have an account? <a id="signupBtn">Sign Up</a></div>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeSignup">&times;</span>
+      <h2>Sign Up</h2>
+      <input type="text" id="newUsername" placeholder="Create Username" required>
+      <input type="password" id="newPassword" placeholder="Create Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button id="createAccountBtn">Create Account</button>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeAbout">&times;</span>
+      <h2>About This Game</h2>
+      <p>"Guess the Genshin Character" is a fun trivia game where players test their knowledge of Genshin Impact characters.
+         Each round presents clues such as a blurred image, Character description, or voice line. 
+         The goal is to guess the correct character as quickly as possible!</p>
+    </div>
+  </div>
+
+  <script>
+    // Ensure accounts exist
+    if (!localStorage.getItem("accounts")) {
+      localStorage.setItem("accounts", JSON.stringify([]));
+    }
+
+    // --- Login Modal ---
+    const loginModal = document.getElementById("loginModal");
+    const loginBtnNav = document.getElementById("loginBtnNav");
+    const closeLogin = document.getElementById("closeLogin");
+
+    loginBtnNav.onclick = () => loginModal.style.display = "flex";
+    closeLogin.onclick = () => loginModal.style.display = "none";
+    window.onclick = (e) => { 
+      if (e.target === loginModal) loginModal.style.display = "none"; 
+      if (e.target === signupModal) signupModal.style.display = "none";
+      if (e.target === aboutModal) aboutModal.style.display = "none";
+    };
+
+    // Login button
+    document.getElementById("loginBtn").addEventListener("click", function() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      const accounts = JSON.parse(localStorage.getItem("accounts"));
+      const found = accounts.find(acc => acc.username === user && acc.password === pass);
+
+      if (found) {
+        window.location.href = "levels.html";
+      } else {
+        alert("Invalid username or password.");
+      }
+    });
+
+    // --- Sign Up Modal ---
+    const signupModal = document.getElementById("signupModal");
+    const signupBtn = document.getElementById("signupBtn");
+    const closeSignup = document.getElementById("closeSignup");
+
+    signupBtn.onclick = () => signupModal.style.display = "flex";
+    closeSignup.onclick = () => signupModal.style.display = "none";
+
+    // Create account
+    document.getElementById("createAccountBtn").addEventListener("click", () => {
+      const newUser = document.getElementById("newUsername").value.trim();
+      const newPass = document.getElementById("newPassword").value.trim();
+      const confirmPass = document.getElementById("confirmPassword").value.trim();
+
+      if (!newUser || !newPass || !confirmPass) {
+        alert("Please fill in all fields.");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      let accounts = JSON.parse(localStorage.getItem("accounts"));
+      if (accounts.find(acc => acc.username === newUser)) {
+        alert("Username already exists.");
+        return;
+      }
+
+      accounts.push({ username: newUser, password: newPass });
+      localStorage.setItem("accounts", JSON.stringify(accounts));
+
+      alert("Account created successfully! You can now log in.");
+      signupModal.style.display = "none";
+    });
+
+    // --- About Modal ---
+    const aboutModal = document.getElementById("aboutModal");
+    const aboutBtn = document.getElementById("aboutBtn");
+    const closeAbout = document.getElementById("closeAbout");
+
+    aboutBtn.onclick = () => aboutModal.style.display = "flex";
+    closeAbout.onclick = () => aboutModal.style.display = "none";
+  </script>
+</body>
+</html>

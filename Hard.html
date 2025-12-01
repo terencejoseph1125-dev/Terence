@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hard Mode - Guess the Genshin Character</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('file:///C:/Users/Melissa/OneDrive/Desktop/ProjectHtml/genshin-impact-background-59vyjqiowt84uhc3.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    nav ul li a:hover {
+      color: #f1c40f;
+    }
+
+    .game-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2c3e50;
+      padding-bottom: 40px;
+    }
+    .score-board {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .level-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      margin: 15px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+      display: none;
+      position: relative;
+    }
+    .level-box.active {
+      display: block;
+    }
+    .level-box audio {
+      margin: 15px 0;
+      width: 100%;
+    }
+    .level-box input {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+      border: 2px solid #1d96ce;
+      border-radius: 6px;
+      outline: none;
+    }
+    .level-box button {
+      padding: 10px 20px;
+      background: #1f99d1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .level-box button:hover {
+      background: #2980b9;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Hint Button */
+    .hint-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      font-size: 100%;
+      background: #3410ff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .hint-btn:hover {
+      background: #1a29f8;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+      border: 3px solid #3498db;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 25px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Hard Mode - Guess the Genshin Character</h1>
+    <ul>
+      <li><a href="levels.html">Back</a></li>
+      <li><a id="aboutBtn">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="game-container">
+    <div class="score-board" id="scoreBoard">Score: 0</div>
+
+    <!-- Levels -->
+    <div class="level-box active" id="level1">
+      <h3>Level 1</h3>
+      <button class="hint-btn" onclick="openHint(1)">?</button>
+      <audio controls>
+        <source src="Zhongli.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer1" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(1, 'Zhongli')">Submit</button>
+      <p id="feedback1" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level2">
+      <h3>Level 2</h3>
+      <button class="hint-btn" onclick="openHint(2)">?</button>
+      <audio controls>
+        <source src="Venti.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer2" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(2, 'Venti')">Submit</button>
+      <p id="feedback2" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level3">
+      <h3>Level 3</h3>
+      <button class="hint-btn" onclick="openHint(3)">?</button>
+      <audio controls>
+        <source src="Raiden.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer3" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(3, 'Raiden Shogun')">Submit</button>
+      <p id="feedback3" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level4">
+      <h3>Level 4</h3>
+      <button class="hint-btn" onclick="openHint(4)">?</button>
+      <audio controls>
+        <source src="Arlechinno.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer4" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(4, 'Arlecchino')">Submit</button>
+      <p id="feedback4" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level5">
+      <h3>Level 5</h3>
+      <button class="hint-btn" onclick="openHint(5)">?</button>
+      <audio controls>
+        <source src="Peirro.mp4" type="audio/mpeg">
+      </audio>
+      
+      <input type="text" id="answer5" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(5, 'Pierro')">Submit</button>
+      <p id="feedback5" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level6">
+      <h3>Level 6</h3>
+      <button class="hint-btn" onclick="openHint(6)">?</button>
+      <audio controls>
+        <source src="Istaroth.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer6" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(6, 'Istaroth')">Submit</button>
+      <p id="feedback6" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level7">
+      <h3>Level 7</h3>
+      <button class="hint-btn" onclick="openHint(7)">?</button>
+      <audio controls>
+        <source src="Ronova.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer7" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(7, 'Ronova')">Submit</button>
+      <p id="feedback7" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level8">
+      <h3>Level 8</h3>
+      <button class="hint-btn" onclick="openHint(8)">?</button>
+      <audio controls>
+        <source src="Rheindottir.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer8"placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(8, 'Rhinedottir')">Submit</button>
+      <p id="feedback8" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level9">
+      <h3>Level 9</h3>
+      <button class="hint-btn" onclick="openHint(9)">?</button>
+      <audio controls>
+        <source src="Alice.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer9" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(9, 'Alice')">Submit</button>
+      <p id="feedback9" class="feedback"></p>
+    </div>
+
+    <div class="level-box" id="level10">
+      <h3>Level 10</h3>
+      <button class="hint-btn" onclick="openHint(10)">?</button>
+      <audio controls>
+        <source src="Nicole.mp4" type="audio/mpeg">
+      </audio>
+      <input type="text" id="answer10" placeholder="Enter character name" autocomplete="off">
+      <button onclick="checkAnswer(10, 'Nicole')">Submit</button>
+      <p id="feedback10" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>About This Game</h2>
+      <p>In this level "Hard" mode, you are going to guess the character based on their voiceline. It can be from in-game, skills, and trailer. If it gets too hard,36 there's a hint button to help!</p>
+    </div>
+  </div>
+
+  <!-- Hint Modal -->
+  <div id="hintModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeHint">&times;</span>
+      <h2>Hint</h2>
+      <p id="hintText"></p>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let firstTry = {};// tracks wrong attempt
+
+    function updateScore(points) {// score board
+      score += points;
+      document.getElementById("scoreBoard").textContent = "Score: " + score;
+    }
+
+    function checkAnswer(level, correctAnswer) {// compare the user input with the correct answer
+      let userAnswer = document.getElementById("answer" + level).value.trim();
+      let feedback = document.getElementById("feedback" + level);
+
+      if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+        feedback.style.color = "green";
+
+        if (!firstTry[level]) {
+          feedback.textContent = "✅ Correct! +10 points";
+          updateScore(10);
+        } else {
+          feedback.textContent = "✅ Correct! (No points, not first try)";
+        }
+
+        setTimeout(() => {//switching level
+          document.getElementById("level" + level).classList.remove("active");
+          let nextLevel = document.getElementById("level" + (level + 1));
+          if (nextLevel) {
+            nextLevel.classList.add("active");
+          } else {
+            alert("🎉 Congratulations! You completed Hard Mode!\n🏆 Final Score: " + score);
+            window.location.href = "levels.html";
+          }
+        }, 1000);
+
+      } else {
+        feedback.style.color = "red";
+        feedback.textContent = "❌ Wrong! Try again.";
+        firstTry[level] = true;
+      }
+    }
+
+    // About Modal logic
+    const aboutBtn = document.getElementById("aboutBtn");
+    const aboutModal = document.getElementById("aboutModal");
+    const closeModal = document.getElementById("closeModal");
+
+    aboutBtn.onclick = () => {
+      aboutModal.style.display = "flex";
+    };
+
+    closeModal.onclick = () => {
+      aboutModal.style.display = "none";
+    };
+
+    window.onclick = (event) => {
+      if (event.target === aboutModal) {
+        aboutModal.style.display = "none";
+      }
+      if (event.target === hintModal) {
+        hintModal.style.display = "none";
+      }
+    };
+
+    // Hint Modal logic
+    const hintModal = document.getElementById("hintModal");
+    const closeHint = document.getElementById("closeHint");
+    const hintText = document.getElementById("hintText");
+
+    function openHint(level) {//display the correct hint
+      let hints = {
+        1: "Has a geo element",
+        2: "Known as Tone-Deaf Bard",
+        3: "A puppet",
+        4: "The 'Father' of the House of the Heart",
+        5: "Known as the Director",
+        6: "God of Time",
+        7: "Has the power of death",
+        8: "A flower that that is not of this world",
+        9: "One who would never lie",
+        10:"Guide who will never get lost and teyvat's Grand 'Prophetess'"
+      };
+      hintText.textContent = hints[level];
+      hintModal.style.display = "flex";
+    }
+
+    closeHint.onclick = () => {
+      hintModal.style.display = "none";
+    };
+  </script>
+</body>
+</html>
